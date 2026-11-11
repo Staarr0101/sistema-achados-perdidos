@@ -1,0 +1,84 @@
+classDiagram
+direction TB
+
+class Identificavel {
+  <<interface>>
+  +getIdentificador() String
+}
+
+class Pessoa {
+  -long id
+  -String nome
+  -String email
+  -String telefone
+  +Pessoa(...)
+  +getIdentificador() String
+}
+
+class Local {
+  -long id
+  -String nome
+  -String descricao
+  +Local(...)
+}
+
+class Objeto {
+  <<abstract>>
+  -long id
+  -String descricao
+  -String categoria
+  -String marca
+  -String cor
+  -LocalDate dataRegistro
+  -StatusObjeto status
+  +gerarResumo()* String
+  +getIdentificador() String
+}
+
+class ObjetoPerdido {
+  -LocalDate dataPerda
+  -Pessoa solicitante
+  -Local localPerda
+  +gerarResumo() String
+}
+
+class ObjetoEncontrado {
+  -LocalDate dataEncontro
+  -Pessoa pessoaEncontrou
+  -Local localEncontrado
+  +gerarResumo() String
+}
+
+class Devolucao {
+  -long id
+  -Pessoa proprietario
+  -Pessoa responsavelEntrega
+  -LocalDateTime dataDevolucao
+  -ComprovanteDevolucao comprovante
+  +Devolucao(...)
+}
+
+class ComprovanteDevolucao {
+  -String codigo
+  -String observacao
+}
+
+class StatusObjeto {
+  <<enumeration>>
+  ABERTO
+  LOCALIZADO
+  DEVOLVIDO
+}
+
+Identificavel <|.. Pessoa
+Identificavel <|.. Objeto
+Objeto <|-- ObjetoPerdido
+Objeto <|-- ObjetoEncontrado
+ObjetoPerdido --> Pessoa : solicitante
+ObjetoPerdido --> Local : local da perda
+ObjetoEncontrado --> Pessoa : encontrou
+ObjetoEncontrado --> Local : local do encontro
+Devolucao --> Pessoa : proprietario
+Devolucao --> Pessoa : responsavel
+Devolucao *-- ComprovanteDevolucao : composição
+Objeto --> StatusObjeto

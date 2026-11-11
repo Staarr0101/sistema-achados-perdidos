@@ -1,0 +1,8 @@
+target/
+bin/
+out/
+config.properties
+.idea/
+.vscode/
+*.class
+.DS_Store
