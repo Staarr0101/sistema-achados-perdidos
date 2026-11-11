@@ -6,7 +6,7 @@ Projeto Integrador N2 de Programação Orientada a Objetos (POO).
 Sistema para uma instituição de ensino registrar objetos perdidos e encontrados, organizar os locais dos registros e controlar a devolução dos itens aos proprietários.
 
 ## Integrante
-- Nome: **PREENCHER COM SEU NOME**
+- Nome: GUILHERME
 
 ## Tema
 Sistema de Achados e Perdidos Inteligente.

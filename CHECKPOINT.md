@@ -4,7 +4,7 @@
 Sistema de Achados e Perdidos Inteligente.
 
 ## Integrante
-PREENCHER COM SEU NOME.
+GUILHERME.
 
 ## Problema que o sistema resolve
 Em instituições de ensino, objetos esquecidos ou encontrados podem ficar sem identificação e sem um processo organizado de devolução. O sistema centraliza os registros de objetos perdidos e encontrados, seus locais e as devoluções realizadas.
