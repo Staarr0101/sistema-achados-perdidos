@@ -1,55 +1,98 @@
 # Sistema de Achados e Perdidos Inteligente
 
-Projeto Integrador N2 de Programação Orientada a Objetos (POO).
+**Autor:** Guilherme Willee  
+**Disciplina:** Programação Orientada a Objetos  
+**Tipo:** Projeto individual
 
-## Proposta
-Sistema para uma instituição de ensino registrar objetos perdidos e encontrados, organizar os locais dos registros e controlar a devolução dos itens aos proprietários.
+## Sobre o projeto
 
-## Integrante
-- Nome: GUILHERME
+O Sistema de Achados e Perdidos Inteligente é uma aplicação desktop desenvolvida em Java para auxiliar no registro, organização e gerenciamento de objetos perdidos e encontrados em instituições.
 
-## Tema
-Sistema de Achados e Perdidos Inteligente.
+O sistema permite cadastrar objetos, visualizar registros em uma interface gráfica e armazenar as informações em um banco de dados PostgreSQL.
 
-## Tecnologias previstas
-- Java 17+
-- Java Swing (interface gráfica)
+## Tecnologias utilizadas
+
+- Java 17
+- Java Swing
 - PostgreSQL
 - JDBC
-- Maven
-- Git/GitHub
+- SQL
+- Git e GitHub
 
-## Estrutura inicial
-- `src/main/java/br/edu/achadosperdidos/model`: classes de domínio.
-- `src/main/java/br/edu/achadosperdidos/exception`: exceção personalizada.
-- `src/main/java/br/edu/achadosperdidos/app`: ponto de entrada para demonstração inicial.
-- `docs/diagrama-classes.mmd`: diagrama inicial em Mermaid.
-- `banco.sql`: estrutura inicial do banco relacional.
-- `config.exemplo.properties`: modelo de configuração sem credenciais reais.
+## Funcionalidades
 
-## Requisitos
-- Java 17 ou superior.
-- PostgreSQL instalado ou banco PostgreSQL remoto.
-- Maven.
+- Cadastro de objetos perdidos e encontrados.
+- Registro de descrição, categoria, marca e cor.
+- Associação de pessoas e locais.
+- Listagem de registros em tabela gráfica.
+- Exclusão de registros.
+- Persistência de dados no PostgreSQL.
+- Validações de regras de negócio.
+- Tratamento de exceções personalizadas.
 
-## Como compilar
-Na pasta do projeto, execute:
+## Conceitos de POO aplicados
 
-```bash
-mvn clean package
-```
+- **Encapsulamento:** atributos privados e controle de acesso.
+- **Herança:** `ObjetoPerdido` e `ObjetoEncontrado` herdam de `Objeto`.
+- **Abstração:** classe `Objeto` abstrata e método abstrato `gerarResumo()`.
+- **Polimorfismo:** utilização de `List<Objeto>` para tratar diferentes tipos de objetos.
+- **Interface:** contrato `Identificavel`.
+- **Composição:** relacionamento entre `Devolucao` e `ComprovanteDevolucao`.
+- **Sobrescrita:** implementação específica de `gerarResumo()` nas subclasses.
+- **Exceção personalizada:** `RegraNegocioException`.
 
-## Como executar a demonstração inicial
-```bash
-mvn exec:java
-```
-
-A demonstração inicial é executada no console apenas para validar as classes de domínio e o polimorfismo. **A versão final terá obrigatoriamente uma interface gráfica Swing**, conforme o enunciado do professor.
+Identificadores e datas de registro são mantidos sem setters para preservar a identidade dos registros e evitar alterações indevidas em informações essenciais.
 
 ## Banco de dados
-O arquivo `banco.sql` contém a estrutura inicial. A conexão JDBC, os DAOs e as telas Swing serão implementados nas próximas etapas.
 
-Copie `config.exemplo.properties` para `config.properties` e preencha os dados locais do banco. Nunca versione `config.properties`.
+O projeto utiliza PostgreSQL com estrutura relacional, incluindo tabelas relacionadas, chaves primárias e estrangeiras.
 
-## Situação do projeto
-Este pacote representa o checkpoint inicial: tema, entidades/classes de domínio com herança, diagrama de classes inicial e banco SQL. Ainda faltam a interface Swing, DAOs JDBC, testes completos, artigo e slides.
+As operações de acesso aos dados são organizadas na camada DAO, utilizando `PreparedStatement` e operações transacionais para o cadastro.
+
+O script de criação do banco está disponível em:
+
+`banco.sql`
+
+## Estrutura do projeto
+
+```text
+src/
+└── main/
+    └── java/
+        └── br/edu/achadosperdidos/
+            ├── app/
+            ├── dao/
+            ├── exception/
+            ├── model/
+            └── view/
+
+docs/
+└── diagrama-classes.mmd
+
+banco.sql
+config.exemplo.properties
+pom.xml
+README.md
+```
+
+## Requisitos
+
+- JDK 17 ou superior.
+- PostgreSQL instalado e funcionando.
+- Banco de dados configurado.
+- Driver JDBC do PostgreSQL.
+
+## Configuração
+
+1. Crie o banco de dados PostgreSQL.
+2. Execute o script `banco.sql`.
+3. Configure suas credenciais locais no arquivo `config.properties`, baseado no `config.exemplo.properties`.
+4. Certifique-se de que o driver JDBC esteja disponível.
+
+## Objetivo acadêmico
+
+O projeto foi desenvolvido individualmente como atividade de Programação Orientada a Objetos, com o objetivo de aplicar conceitos de modelagem, organização de classes, herança, polimorfismo, persistência e desenvolvimento de interface gráfica.
+
+---
+
+**Guilherme Willee**
