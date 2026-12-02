@@ -1,0 +1,208 @@
+﻿\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{array}
+\usepackage{float}
+
+\sloppy
+
+\title{Sistema de Achados e Perdidos Inteligente: uma aplicaÃ§Ã£o desktop com Java, Swing e PostgreSQL}
+
+\author{Guilherme Willee}
+
+\address{Projeto Individual -- Disciplina de ProgramaÃ§Ã£o Orientada a Objetos}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper presents the development of an Intelligent Lost and Found System, a desktop application designed to organize lost and found item records in an educational institution. The application was developed in Java 17, uses Swing for its graphical interface, and PostgreSQL for data persistence through JDBC. It allows users to register lost or found items, view records in a table, and delete selected records. The paper describes the system architecture, class model, database access organization, and the application of Object-Oriented Programming concepts, including encapsulation, inheritance, abstraction, polymorphism, interfaces, composition, and custom exceptions. Screenshots illustrate the main operations and validation messages. Future improvements include advanced search, record editing, and more complete return management.
+\end{abstract}
+
+\begin{resumo}
+Este artigo apresenta o desenvolvimento do Sistema de Achados e Perdidos Inteligente, uma aplicaÃ§Ã£o desktop criada para organizar o registro de objetos perdidos e encontrados em uma instituiÃ§Ã£o de ensino. A aplicaÃ§Ã£o foi desenvolvida em Java 17, utiliza Swing na interface grÃ¡fica e PostgreSQL para persistÃªncia dos dados por meio de JDBC. O sistema permite cadastrar objetos perdidos ou encontrados, visualizar os registros em uma tabela e excluir registros selecionados. O artigo descreve a arquitetura, o modelo de classes, a organizaÃ§Ã£o do acesso ao banco de dados e a aplicaÃ§Ã£o de conceitos de ProgramaÃ§Ã£o Orientada a Objetos, incluindo encapsulamento, heranÃ§a, abstraÃ§Ã£o, polimorfismo, interfaces, composiÃ§Ã£o e exceÃ§Ãµes personalizadas. Capturas de tela ilustram as principais operaÃ§Ãµes e mensagens de validaÃ§Ã£o. Como trabalhos futuros, sÃ£o propostas busca avanÃ§ada, ediÃ§Ã£o de registros e ampliaÃ§Ã£o do controle de devoluÃ§Ãµes.
+\end{resumo}
+
+\section{IntroduÃ§Ã£o}
+
+Em instituiÃ§Ãµes de ensino, estudantes, professores e funcionÃ¡rios podem perder ou encontrar objetos em salas de aula, corredores, laboratÃ³rios, bibliotecas e outros ambientes. Quando essas ocorrÃªncias sÃ£o controladas manualmente ou comunicadas de maneira dispersa, torna-se mais difÃ­cil manter os registros organizados, localizar informaÃ§Ãµes sobre os itens e facilitar a recuperaÃ§Ã£o dos objetos por seus proprietÃ¡rios.
+
+O Sistema de Achados e Perdidos Inteligente foi desenvolvido com o objetivo de centralizar o cadastro e o gerenciamento de objetos perdidos e encontrados. A aplicaÃ§Ã£o permite registrar informaÃ§Ãµes como tipo de ocorrÃªncia, descriÃ§Ã£o, categoria e local, consultar os registros em uma tabela e excluir itens quando necessÃ¡rio.
+
+O projeto foi desenvolvido individualmente para a disciplina de ProgramaÃ§Ã£o Orientada a Objetos. AlÃ©m de atender a uma necessidade prÃ¡tica, o trabalho teve como finalidade aplicar conceitos de orientaÃ§Ã£o a objetos em uma aplicaÃ§Ã£o funcional, integrando interface grÃ¡fica, classes de domÃ­nio e persistÃªncia de dados.
+
+O restante deste artigo estÃ¡ organizado da seguinte forma: a SeÃ§Ã£o 2 apresenta os conceitos teÃ³ricos utilizados; a SeÃ§Ã£o 3 descreve as tecnologias, a arquitetura, o modelo de classes e a persistÃªncia; a SeÃ§Ã£o 4 apresenta a aplicaÃ§Ã£o em funcionamento; e a SeÃ§Ã£o 5 apresenta as conclusÃµes e possibilidades de evoluÃ§Ã£o.
+
+\section{FundamentaÃ§Ã£o TeÃ³rica}
+
+A ProgramaÃ§Ã£o Orientada a Objetos (POO) organiza o software por meio de classes e objetos que reÃºnem dados e comportamentos. Essa abordagem favorece a divisÃ£o de responsabilidades, o reaproveitamento de cÃ³digo e a manutenÃ§Ã£o das aplicaÃ§Ãµes. Entre seus principais conceitos estÃ£o encapsulamento, heranÃ§a, abstraÃ§Ã£o e polimorfismo \cite{deitel2016}.
+
+O encapsulamento restringe o acesso direto aos atributos de uma classe, permitindo que alteraÃ§Ãµes sejam realizadas por mÃ©todos controlados. A heranÃ§a permite criar classes especializadas a partir de uma classe mais geral, reaproveitando caracterÃ­sticas comuns. A abstraÃ§Ã£o representa conceitos gerais que nÃ£o precisam ser instanciados diretamente, enquanto o polimorfismo permite que objetos de classes diferentes respondam de maneiras especÃ­ficas a uma mesma chamada de mÃ©todo.
+
+Interfaces definem contratos que podem ser implementados por classes distintas. A composiÃ§Ã£o representa uma relaÃ§Ã£o em que um objeto possui outro como parte de sua estrutura, diferentemente da heranÃ§a, que expressa uma relaÃ§Ã£o do tipo ``Ã© um''.
+
+Para separar as regras de negÃ³cio do acesso aos dados, pode-se utilizar o padrÃ£o Data Access Object (DAO), que concentra as operaÃ§Ãµes de persistÃªncia em classes prÃ³prias. Em Java, a comunicaÃ§Ã£o com bancos relacionais pode ser realizada por meio da API JDBC. O uso de \texttt{PreparedStatement} permite executar comandos SQL parametrizados, separando os valores informados da estrutura do comando \cite{oracle2026}.
+
+\section{Desenvolvimento}
+
+\subsection{Tecnologias e arquitetura}
+
+O sistema foi desenvolvido em Java 17. A interface grÃ¡fica foi construÃ­da com Swing, enquanto o PostgreSQL foi utilizado para armazenar os registros. A comunicaÃ§Ã£o entre a aplicaÃ§Ã£o e o banco ocorre por meio de JDBC. O cÃ³digo foi organizado em pacotes com responsabilidades distintas, facilitando a localizaÃ§Ã£o das classes e a manutenÃ§Ã£o do projeto.
+
+A interface Ã© responsÃ¡vel pela interaÃ§Ã£o com o usuÃ¡rio, as classes do pacote de modelo representam as entidades e seus comportamentos, e o pacote de acesso a dados concentra as operaÃ§Ãµes de persistÃªncia. A classe de conexÃ£o centraliza o estabelecimento da comunicaÃ§Ã£o com o PostgreSQL.
+
+\subsection{OrganizaÃ§Ã£o dos pacotes}
+
+A estrutura do projeto foi dividida em pacotes, conforme apresentado na Tabela~\ref{tab:pacotes}.
+
+\begin{table}[ht]
+\centering
+\caption{Pacotes do sistema e suas responsabilidades}
+\label{tab:pacotes}
+\begin{tabular}{|p{2.2cm}|p{9.0cm}|}
+\hline
+\textbf{Pacote} & \textbf{Responsabilidade} \\
+\hline
+app & InicializaÃ§Ã£o da aplicaÃ§Ã£o e abertura da tela principal. \\
+\hline
+model & Classes do domÃ­nio, atributos, comportamentos e regras dos objetos. \\
+\hline
+dao & OperaÃ§Ãµes de persistÃªncia e comunicaÃ§Ã£o com o banco de dados. \\
+\hline
+view & Interface grÃ¡fica e interaÃ§Ã£o com o usuÃ¡rio. \\
+\hline
+exception & ExceÃ§Ã£o personalizada relacionada Ã s regras de negÃ³cio. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Modelo de classes}
+
+A Figura~\ref{fig:classes} apresenta o diagrama de classes do sistema. A classe abstrata \texttt{Objeto} reÃºne atributos comuns aos registros, como identificador, descriÃ§Ã£o, categoria, marca, cor, data de registro e status. As classes \texttt{ObjetoPerdido} e \texttt{ObjetoEncontrado} especializam essa estrutura e acrescentam informaÃ§Ãµes especÃ­ficas de cada ocorrÃªncia.
+
+A classe \texttt{Pessoa} representa indivÃ­duos relacionados aos registros, enquanto \texttt{Local} representa o ambiente associado Ã  perda ou ao encontro. A enumeraÃ§Ã£o \texttt{StatusObjeto} define os estados possÃ­veis apresentados no modelo. A classe \texttt{Devolucao} mantÃ©m informaÃ§Ãµes sobre a devoluÃ§Ã£o e possui uma relaÃ§Ã£o de composiÃ§Ã£o com \texttt{ComprovanteDevolucao}.
+
+A interface \texttt{Identificavel} define o mÃ©todo \texttt{getIdentificador()}, implementado por \texttt{Pessoa} e \texttt{Objeto}. O polimorfismo Ã© representado pelo mÃ©todo \texttt{gerarResumo()}, declarado na classe abstrata e implementado pelas subclasses, permitindo que cada tipo de objeto apresente seu resumo especÃ­fico.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\linewidth]{figura1_diagrama_classes.png}
+\caption{Diagrama de classes do Sistema de Achados e Perdidos Inteligente.}
+\label{fig:classes}
+\end{figure}
+
+\subsection{Banco de dados e persistÃªncia}
+
+O armazenamento dos registros Ã© realizado em PostgreSQL. A aplicaÃ§Ã£o utiliza JDBC para estabelecer a conexÃ£o e executar operaÃ§Ãµes de inserÃ§Ã£o, consulta e exclusÃ£o. As operaÃ§Ãµes de acesso aos dados ficam concentradas na classe \texttt{ObjetoDAO}, enquanto a classe \texttt{Conexao} centraliza a criaÃ§Ã£o da conexÃ£o com o banco.
+
+Os comandos SQL utilizam \texttt{PreparedStatement}, que permite informar valores por parÃ¢metros, evitando a montagem direta de comandos por concatenaÃ§Ã£o dos dados digitados pelo usuÃ¡rio e contribuindo para reduzir riscos de injeÃ§Ã£o de SQL.
+
+O diagrama de classes apresenta associaÃ§Ãµes entre objetos, pessoas e locais no modelo orientado a objetos. Essas associaÃ§Ãµes nÃ£o devem ser confundidas com chaves estrangeiras do banco de dados. Nesta versÃ£o, nÃ£o sÃ£o documentadas restriÃ§Ãµes de integridade referencial por chaves estrangeiras que nÃ£o estejam implementadas no esquema de persistÃªncia.
+
+\subsection{Conceitos de orientaÃ§Ã£o a objetos aplicados}
+
+A Tabela~\ref{tab:poo} relaciona os conceitos de orientaÃ§Ã£o a objetos Ã s classes utilizadas no projeto e apresenta a finalidade de cada aplicaÃ§Ã£o.
+
+\begin{table}[ht]
+\centering
+\caption{Conceitos de POO aplicados no sistema}
+\label{tab:poo}
+\begin{tabular}{|p{2.2cm}|p{4.0cm}|p{5.0cm}|}
+\hline
+\textbf{Conceito} & \textbf{AplicaÃ§Ã£o} & \textbf{Justificativa} \\
+\hline
+Encapsulamento & Atributos privados nas classes do modelo. & Restringir o acesso direto aos dados e controlar alteraÃ§Ãµes por mÃ©todos. \\
+\hline
+HeranÃ§a & \texttt{ObjetoPerdido} e \texttt{ObjetoEncontrado} estendem \texttt{Objeto}. & Reaproveitar caracterÃ­sticas comuns e representar especializaÃ§Ãµes. \\
+\hline
+AbstraÃ§Ã£o & \texttt{Objeto} Ã© uma classe abstrata. & Representar o conceito geral de objeto sem instanciÃ¡-lo diretamente. \\
+\hline
+Polimorfismo & Sobrescrita de \texttt{gerarResumo()}. & Permitir que cada subclasse forneÃ§a seu prÃ³prio comportamento. \\
+\hline
+Interface & \texttt{Identificavel} define \texttt{getIdentificador()}. & Estabelecer um contrato comum para classes diferentes. \\
+\hline
+ComposiÃ§Ã£o & \texttt{Devolucao} possui \texttt{ComprovanteDevolucao}. & Representar uma relaÃ§Ã£o de parte e todo. \\
+\hline
+ExceÃ§Ã£o personalizada & \texttt{RegraNegocioException}. & Representar situaÃ§Ãµes em que regras de negÃ³cio nÃ£o sÃ£o atendidas. \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Resultados}
+
+A aplicaÃ§Ã£o apresenta uma tela principal dividida entre o formulÃ¡rio de cadastro e a tabela de objetos registrados. A Figura~\ref{fig:cadastro} mostra a interface apÃ³s o cadastro de registros, com a confirmaÃ§Ã£o de que o objeto foi salvo no banco de dados.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figura2_cadastro_sucesso.jpg}
+\caption{Interface principal apÃ³s o cadastro de objetos.}
+\label{fig:cadastro}
+\end{figure}
+
+O sistema tambÃ©m realiza validaÃ§Ãµes antes de efetuar o cadastro. Na situaÃ§Ã£o ilustrada pela Figura~\ref{fig:validacao}, a aplicaÃ§Ã£o informa que os campos devem ser preenchidos e que a descriÃ§Ã£o precisa respeitar o tamanho mÃ­nimo exigido.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figura3_validacao.jpg}
+\caption{Mensagem apresentada quando os dados informados nÃ£o atendem Ã  validaÃ§Ã£o.}
+\label{fig:validacao}
+\end{figure}
+
+A exclusÃ£o de um registro exige confirmaÃ§Ã£o do usuÃ¡rio, conforme apresentado na Figura~\ref{fig:confirmacao}. ApÃ³s a confirmaÃ§Ã£o, o sistema apresenta uma mensagem indicando que o registro foi excluÃ­do do banco de dados, como mostra a Figura~\ref{fig:exclusao}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figura4_confirmacao_exclusao.jpg}
+\caption{ConfirmaÃ§Ã£o solicitada antes da exclusÃ£o de um registro.}
+\label{fig:confirmacao}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figura5_exclusao_realizada.jpg}
+\caption{Mensagem de confirmaÃ§Ã£o apÃ³s a exclusÃ£o do registro.}
+\label{fig:exclusao}
+\end{figure}
+
+As capturas demonstram o fluxo de cadastro, validaÃ§Ã£o e exclusÃ£o pela interface grÃ¡fica. A aplicaÃ§Ã£o mantÃ©m a separaÃ§Ã£o entre a apresentaÃ§Ã£o, as classes do domÃ­nio e o acesso ao banco de dados, permitindo organizar as responsabilidades do sistema.
+
+\section{ConclusÃ£o}
+
+O desenvolvimento do Sistema de Achados e Perdidos Inteligente permitiu aplicar conceitos de ProgramaÃ§Ã£o Orientada a Objetos em uma situaÃ§Ã£o prÃ¡tica. A utilizaÃ§Ã£o de Java, Swing, JDBC e PostgreSQL resultou em uma aplicaÃ§Ã£o desktop que permite cadastrar, visualizar e excluir registros de objetos perdidos e encontrados.
+
+A modelagem com classes, heranÃ§a, abstraÃ§Ã£o, encapsulamento, polimorfismo, interface e composiÃ§Ã£o contribuiu para estruturar o domÃ­nio do problema e separar responsabilidades. A utilizaÃ§Ã£o de classes especÃ­ficas para o acesso aos dados tambÃ©m manteve as operaÃ§Ãµes de persistÃªncia organizadas fora da interface grÃ¡fica.
+
+Como trabalhos futuros, pretende-se implementar pesquisa avanÃ§ada, ediÃ§Ã£o de registros, associaÃ§Ã£o entre possÃ­veis correspondÃªncias de objetos perdidos e encontrados, ampliaÃ§Ã£o do controle de devoluÃ§Ãµes e relatÃ³rios. TambÃ©m poderÃ¡ ser avaliada a inclusÃ£o de relacionamentos com chaves estrangeiras no banco de dados, caso a evoluÃ§Ã£o do modelo de persistÃªncia exija essas restriÃ§Ãµes.
+
+Conclui-se que o objetivo principal foi alcanÃ§ado com a construÃ§Ã£o de uma aplicaÃ§Ã£o funcional e a demonstraÃ§Ã£o prÃ¡tica dos conceitos estudados na disciplina.
+
+\section*{DeclaraÃ§Ã£o de uso de inteligÃªncia artificial}
+
+Foi utilizada ferramenta de inteligÃªncia artificial como apoio Ã  revisÃ£o textual e Ã  organizaÃ§Ã£o deste artigo. O conteÃºdo foi ajustado para representar o projeto desenvolvido, cabendo ao autor a conferÃªncia das informaÃ§Ãµes e a responsabilidade pelo trabalho entregue.
+
+\begin{thebibliography}{}
+
+\bibitem{deitel2016}
+DEITEL, Paul; DEITEL, Harvey.
+\textit{Java: como programar}.
+10. ed. SÃ£o Paulo: Pearson Education do Brasil, 2016.
+
+\bibitem{oracle2026}
+ORACLE.
+\textit{Java Platform, Standard Edition 17: JDBC API}.
+DisponÃ­vel em: \url{https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/package-summary.html}.
+Acesso em: 2 dez. 2026.
+
+\bibitem{postgresql}
+POSTGRESQL GLOBAL DEVELOPMENT GROUP.
+\textit{PostgreSQL Documentation}.
+DisponÃ­vel em: \url{https://www.postgresql.org/docs/}.
+Acesso em: 2 dez. 2026.
+
+\end{thebibliography}
+
+\end{document}
+
